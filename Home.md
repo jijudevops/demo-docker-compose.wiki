@@ -360,11 +360,161 @@ To configure LDAP (Lightweight Directory Access Protocol) on Ubuntu 22.04, you c
     * This command should list the LDAP user entries if the configuration is correct.
 LDAP should now be configured on your Ubuntu 22.04 system. You can use LDAP for user authentication and directory services as required. Make sure to adjust the configuration settings according to your LDAP server setup and requirements.
 ************************************************************************************************
-******************************************************************************
+************************************************************************************************
+
+git —version
+git init test-project
+git config —global init.defaultBranch main
+cd test-project/
+git branch -m main
+
+ls -al
+git status
+nano hello.text      enter here something
+ls
+git status
+if something red is there then working directory
+git add hello.txt            now it is in staging area
+git commit -m “adding hello”
+git config —global user.name
+git config —global user.email
+
+git log
+git status
+
+git branch my-feature
+git branch
+
+git log
+git checkout my-feature
+
+git status     git log
+
+nano hello.txt     add something
+git status
+
+nano test,txt
+git add hello.txt
+git commit -m “hello modifty”
+
+git add test.txt
+git commit -m “test modifyf”
+
+ls         cat hello.txt
+git checkout main    git status
+ls    cat hello.txt
+
+
+now when we are staff that my-feature branch is wo
+working fine the check
+git status
+
+git log -all —oneline
+
+git merge my-feature
+ls
+cat hello.txt
+git log -all —oneline
+
+we can remove the branch my-feature
+git branch -d my-feature
+
+nano hello.txt     git status
+git stash push
+
+git status   cat hello.txt
+git stash list
+
+git stash apply    or   pop or push   or clear
+
+
+gitlab   — groups   project   member    merge request   issue
+
+
+ssh-keygen -t ed25519 -C “Gitlab Key Pair”
+cat ~/.ssh/id_ed25519.pub
+copy and ssh keys paste 
+
+ssh -T [git@10.23.166.241](mailto:git@10.23.166.241)
+
+************************************************************************************************
+************************************************************************************************
+
+To install GitLab with PostgreSQL as the database and customize the installation, you can follow these steps:
+1. Prepare the System:
+    * Ensure that your system meets the GitLab hardware requirements and that you have a supported Linux distribution installed. Refer to the GitLab documentation for the specific requirements.
+2. Install and Configure PostgreSQL:
+    * Install PostgreSQL by running the following command: >sudo apt update 
+    * >sudo apt install postgresql postgresql-contrib 
+    * Start the PostgreSQL service: >sudo systemctl start postgresql 
+    * Create a new PostgreSQL user and database for GitLab: >sudo -u postgres createuser --interactive 
+    * >sudo -u postgres createdb gitlabhq_production 
+    * Set a password for the PostgreSQL user: >sudo -u postgres psql 
+    * >postgres=# ALTER USER <username> WITH ENCRYPTED PASSWORD '<password>'; >postgres=# \q  Replace <username> with the username you created and <password> with the desired password. 
+3. Install GitLab:
+    * Add the GitLab package repository and install GitLab:ruby >curl -sS https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash 
+    * >sudo apt install gitlab-ce 
+4. Configure GitLab:
+    * Open the GitLab configuration file using a text editor: >sudo nano /etc/gitlab/gitlab.rb 
+    * Customize the GitLab configuration according to your needs. Here are a few examples:
+        * Set the external URL for GitLab: >external_url 'http://your-domain.com' 
+        * 
+        * Configure PostgreSQL as the database: >gitlab_rails['db_adapter'] = 'postgresql' 
+        * >gitlab_rails['db_host'] = '/var/run/postgresql' 
+        * >gitlab_rails['db_port'] = 5432 
+        * >gitlab_rails['db_username'] = 'username' 
+        * >gitlab_rails['db_password'] = 'password' 
+    * Save the changes and exit the editor. 
+5. Reconfigure GitLab:
+    * Run the following command to apply the configuration changes: >sudo gitlab-ctl reconfigure 
+    * Wait for the reconfiguration process to complete.
+6. Access GitLab:
+    * After the reconfiguration process is finished, you can access GitLab using the external URL you specified in the configuration file.
+    * Open a web browser and navigate to the GitLab URL.
+    * Follow the on-screen instructions to set up the administrator account and complete the initial GitLab setup.
 
 
 
 
+
+************************************************************************************************
+************************************************************************************************
+1. /etc/hostname:
+2. /etc/netplan/ (Netplan configuration directory):
+3. /etc/resolv.conf:
+4. /etc/hosts:
+5. /etc/sysctl.conf:
+6. /etc/nsswitch.conf:
+
+************************************************************************************************
+************************************************************************************************
+
+
+
+
+
+
+************************************************************************************************
+************************************************************************************************
+
+
+
+
+************************************************************************************************
+************************************************************************************************
+
+
+
+
+************************************************************************************************
+************************************************************************************************
+
+
+
+
+
+************************************************************************************************
+************************************************************************************************
 
 
 
