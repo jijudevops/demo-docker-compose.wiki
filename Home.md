@@ -1768,6 +1768,143 @@ anais urlichs, pratical networking---
 ************************************************************************************************
 
 
+def add(num1, num2):
+    return num1 + num2
+
+def subtract(num1, num2):
+    return num1 - num2
+
+# Prompt the user to enter the numbers
+num1 = float(input("Enter the first number: "))
+num2 = float(input("Enter the second number: "))
+
+# Perform addition and subtraction
+result_add = add(num1, num2)
+result_subtract = subtract(num1, num2)
+
+# Print the results
+print("Addition:", result_add)
+print("Subtraction:", result_subtract)
+
+
+Copy and paste the Python calculator program code into the calculator.py file.
+
+
+Create the .gitlab-ci.yml File:
+* In your project's repository, create a .gitlab-ci.yml file. 
+* Add the following content to the .gitlab-ci.yml file: 
+stages:
+  - test
+
+test_job:
+  stage: test
+  script:
+    - python calculator.py
+
+Customize GitLab Runner Executor:
+* Set up and configure GitLab Runner on a machine or server that meets the system requirements.
+* Register the GitLab Runner with your GitLab instance using the registration token provided in your GitLab project settings.
+* Customize the GitLab Runner's configuration file (config.toml) to set specific runner properties, such as the number of concurrent jobs, tags, caches, etc.
+* Restart the GitLab Runner service after making any changes to the configuration file.
+
+Push the Code to GitLab:
+* Open a terminal or command prompt.
+* Navigate to the root directory of your Python project.
+* Initialize a Git repository if you haven't done so already: git init.
+* Add the files to the Git repository: git add .
+* Commit the files: git commit -m "Initial commit"
+* Add the GitLab repository as the remote origin: git remote add origin <repository-url>
+* (Replace <repository-url> with the SSH or HTTPS URL of your GitLab repository.)
+* Push the code to GitLab: git push -u origin master
+
+Create a New Branch:
+git checkout -b feature/multiplication
+
+Implement the Multiplication Module:
+* Create a new file in your project directory called multiplication.py.
+* Implement the multiplication logic in the multiplication.py file. Here's an example implementation: def multiply(num1, num2): 
+*          return num1 * num2
+* 
+Update the Calculator Program:
+* Open the calculator.py file in your project directory.
+* Add an import statement at the top of the file to import the multiplication module: from multiplication import multiply
+Modify the program to include the multiplication operation. For example, you can add the following line after the subtraction operation:
+result_multiply = multiply(num1, num2)
+
+Optionally, print the result of the multiplication operation:
+print("Multiplication:", result_multiply)
+Save the changes to the calculator.py file.
+
+* Commit the Changes:
+    * Stage the modified calculator.py and new multiplication.py files: git add calculator.py multiplication.py 
+    * Commit the changes with a descriptive message:sql git commit -m "Add multiplication module"
+    * Switch to the Main Branch: git checkout main 
+* Merge the Branch: git merge feature/multiplication 
+* Push the Changes to GitLab: git push origin main  
+* Verify the Merge:
+    * Go to your GitLab repository page in your web browser.
+    * Navigate to the "Merge Requests" section.
+    * You should see the merge request that was automatically created.
+    * Review the changes and, if everything looks good, approve and merge the request.
+Now the multiplication module will be merged into the main branch of your GitLab project, and the calculator program will include the multiplication functionality.
+
+git checkout -b feature/division
+Create a new file in your project directory called division.py
+def divide(num1, num2):
+    if num2 != 0:
+        return num1 / num2
+    else:
+        print("Error: Division by zero")
+        return None
+
+* Update the Calculator Program:
+    * Open the calculator.py file in your project directory.
+    * Add an import statement at the top of the file to import the division module:from division import divide 
+    * Modify the program to include the division operation. For example, you can add the following line after the multiplication operation:
+    * result_divide = divide(num1, num2) 
+    * Optionally, print the result of the division operation:
+    * print("Division:", result_divide) 
+    * Save the changes to the calculator.py file.
+* Commit the Changes:
+    * Stage the modified calculator.py and new division.py files: git add calculator.py division.py 
+    * Commit the changes with a descriptive message: git commit -m "Add division module" 
+* Switch to the Main Branch: git checkout main 
+* Merge the Branch: git merge feature/division 
+* Push the Changes to GitLab: git push origin main 
+* Verify the Merge:
+    * Go to your GitLab repository page in your web browser.
+    * Navigate to the "Merge Requests" section.
+    * You should see the merge request that was automatically created.
+    * Review the changes and, if everything looks good, approve and merge the request.
+Now the division module will be merged into the main branch of your GitLab project, and the calculator program will include the division functionality.
+
+* Open your .gitlab-ci.yml file.
+* Add new stages and jobs for the multiplication and division branches. For example:
+* 
+* stages:
+       - test
+
+    test_job:
+      stage: test
+      script:
+         - python calculator.py
+
+multiplication_job:
+  stage: test
+  script:
+    - python calculator.py  # Or modify the command as needed
+    # Add any additional commands or setup required for the multiplication job
+
+division_job:
+  stage: test
+  script:
+    - python calculator.py  # Or modify the command as needed
+*     # Add any additional comman   
+* Here, we have added two new jobs, multiplication_job and division_job, which will execute the calculator program with the respective modules. 
+* Customize the script commands in the new jobs according to your requirements. For example, if you have additional setup or dependencies needed for the multiplication or division module, you can add those commands before or after running the calculator program. 
+* Save the changes to the .gitlab-ci.yml file. 
+Once you've made the necessary changes to the .gitlab-ci.yml file and committed it to the repository, the GitLab CI/CD pipeline will automatically pick up the updated configuration. The pipeline will now include the new stages and jobs for the multiplication and division branches, executing the calculator program with the respective modules.
+
 
 
 
